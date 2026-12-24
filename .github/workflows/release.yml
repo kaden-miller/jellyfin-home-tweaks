@@ -1,0 +1,43 @@
+name: Release
+
+# Pushing a tag like v1.2.3 builds the plugin, publishes the zips as a GitHub
+# release, and adds the release to manifest.json so Jellyfin servers see it.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build
+        run: ./build.sh "${GITHUB_REF_NAME#v}.0"
+
+      - name: Publish the zips
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+
+      - name: Add the release to manifest.json
+        run: |
+          git checkout "$DEFAULT_BRANCH"
+          git pull --ff-only origin "$DEFAULT_BRANCH"
+          python3 scripts/add-release.py "${GITHUB_REF_NAME#v}.0" --repo "$GITHUB_REPOSITORY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Add $GITHUB_REF_NAME to manifest"
+          git push origin "$DEFAULT_BRANCH"
