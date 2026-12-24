@@ -11,7 +11,26 @@ and uninstalling the plugin removes everything.
 
 | File | What it does |
 | --- | --- |
+| `tweaks/afterglow.css` | The Afterglow theme: a new look for every screen, on the TV, phones and browsers. |
 | `tweaks/tv-sign-out.js` | On the LG TV, Sign Out goes to the profile picker instead of the "enter server" screen. |
+
+## The Afterglow theme
+
+`tweaks/afterglow.css` restyles the whole interface: the profile picker ("Who's
+watching?"), home and the library grids, and the movie, show, season and episode
+pages. It is CSS only and was checked on Jellyfin 12.4 and 10.11.
+
+The colours, corner sizes and type sizes are the variables at the top of the file.
+Three things it changes that you may want back; delete the named rules to undo each:
+
+- **The Jellyfin logo** becomes an "afterglow" wordmark: the `.pageTitleWithDefaultLogo`
+  rules, and the two `.MuiToolbar-root a[href="#/"]` rules for phones and browsers.
+- **Library tiles on the TV home screen** are drawn tiles in place of your library
+  pictures: the block under "Collection shortcuts are illustrated tickets".
+- **The sign-in heading** reads "Who's watching?" in English whatever the language:
+  the `#loginPage .visualLoginForm h1` rules.
+
+To turn the theme off entirely, delete the file and release a new version.
 
 ## Adding or changing a tweak
 

@@ -1,0 +1,396 @@
+/* AFTERGLOW • A family screening room for Jellyfin
+   The sun is drawn with hard stops so even the oldest TV needs no mask. */
+:root {
+  --night:#100f1c;
+  --sky:#241b32;
+  --surface:#31293e;
+  --edge:#51455e;
+  --paper:#fff6e6;
+  --soft:#d4c9db;
+  --sun:#ffda79;
+  --melon:#ff9879;
+  --ink:#20152a;
+  --round:12px;
+  --pill:100px;
+  --space:.55em;
+  --caption:1em;
+  --meta:.9em;
+  --heading:1.45em;
+  --hero:2.2em;
+  --ring:4px;
+  --sunset:linear-gradient(to bottom,#ffdf83 0%,#ffb56d 49%,transparent 49%,transparent 54%,#ff9c6c 54%,#ff9c6c 65%,transparent 65%,transparent 71%,#ff826f 71%,#ff826f 81%,transparent 81%,transparent 88%,#fa6f81 88%);
+}
+.layout-tv {
+  --round:18px;
+  --heading:43px;
+  --caption:27px;
+  --meta:24px;
+  --hero:72px;
+  --ring:8px;
+}
+.layout-mobile { --round:9px; --heading:1.28em; }
+html, body, .backgroundContainer { background-color:var(--night); color:var(--paper); }
+.backgroundContainer:not(.withBackdrop) {
+  background:radial-gradient(ellipse at 12% -15%,#382139 0%,transparent 65%),
+             linear-gradient(135deg,#171421,var(--night) 78%);
+}
+body .mainDrawer, body .dialog, body .actionSheet, body .toast {
+  background:var(--sky); color:var(--paper);
+}
+.dialog:not(.dialog-fullscreen) { border-radius:var(--round); }
+.secondary, .fieldDescription, .inputLabelUnfocused, .selectLabel, .secondaryText {
+  color:var(--soft);
+}
+body .button-link, .inputLabelFocused, .selectLabelFocused, .textareaLabelFocused,
+body .navMenuOption-selected, .accent, .page .button-flat:hover { color:var(--sun); }
+body .raised, .page .emby-input, .dialog .emby-input, .emby-textarea, .emby-select-withcolor {
+  background-color:var(--surface); color:var(--paper); border-color:var(--edge);
+  border-radius:var(--round); box-shadow:none;
+}
+body .raised { border-radius:var(--pill); font-weight:600; }
+body .raised.button-submit, body .emby-checkbox:checked + span + .checkboxOutline {
+  background:var(--melon); color:var(--ink); border-color:var(--melon);
+}
+body .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon { color:var(--ink); }
+body .emby-checkbox:focus + span + .checkboxOutline { box-shadow:0 0 0 var(--ring) var(--sun); }
+body .emby-select option { background:var(--sky); color:var(--paper); }
+
+/* Masthead and navigation */
+body .skinHeader-withBackground, .layout-tv .skinHeader.skinHeader-withBackground {
+  background:var(--night); box-shadow:0 1px 0 rgba(255,220,201,.13);
+}
+.layout-tv .skinHeader:not(.skinHeader-withBackground) {
+  background:linear-gradient(var(--night),rgba(16,15,28,0));
+}
+body .skinHeader, .skinHeader .headerButton, .skinHeader .pageTitle { color:var(--paper); }
+.skinHeader .pageTitle { font-weight:700; letter-spacing:-.025em; }
+.skinHeader .pageTitleWithDefaultLogo {
+  background-image:none !important; width:auto; display:flex; align-items:center;
+}
+.pageTitleWithDefaultLogo:before, .verticalSection .sectionTitle:before,
+.searchResults .sectionTitle:before {
+  display:inline-block; content:""; width:.78em; height:.78em;
+  border-radius:50%; margin-right:.36em; background:var(--sunset); vertical-align:-.015em;
+}
+.skinHeader .pageTitleWithDefaultLogo:before { width:1.3em; height:1.3em; }
+.skinHeader .pageTitleWithDefaultLogo:after {
+  content:"afterglow"; font-size:1.14em; font-weight:800; letter-spacing:-.045em;
+}
+.skinHeader .emby-tab-button {
+  color:var(--soft); opacity:1; font-weight:600; transition:none;
+}
+.skinHeader .emby-tab-button-active { color:var(--sun); }
+.skinHeader .emby-tab-button-active .emby-button-foreground {
+  box-shadow:0 .11em 0 var(--sun);
+}
+.skinHeader .currentTimeText { font-weight:600; color:var(--soft); }
+.layout-tv .skinHeader .headerUserButtonRound { border-radius:50%; }
+.layout-tv body .page.libraryPage.withTabs { padding-top:136px !important; }
+.layout-tv .pageTabContent > .flex.padded-top { padding-top:.35em; padding-bottom:var(--space); }
+.layout-tv .pageTabContent > .flex .paper-icon-button-light {
+  background:var(--surface); color:var(--paper); border-radius:50%;
+}
+.layout-tv .listPaging { color:var(--soft); margin-right:.6em; }
+.layout-tv .alphaPickerButton-tv { color:var(--soft); font-size:var(--meta); line-height:27px; }
+.layout-tv .alphaPicker { background:var(--sky); border-radius:var(--pill); }
+.layout-tv .searchFieldsInner { max-width:43em; margin:auto; }
+.page .searchfields-txtSearch { border-radius:var(--pill); padding:var(--space) 1em; }
+.searchfields-icon { color:var(--sun); }
+
+/* Shelves. Keep Jellyfin's own transparent TV focus gutters. */
+.page .sectionTitle, .sectionTitleContainer .sectionTitle {
+  color:var(--paper); font-size:var(--heading); font-weight:750; letter-spacing:-.032em;
+}
+.layout-tv .verticalSection .sectionTitle { padding-top:.32em; padding-bottom:.18em; }
+.layout-tv .cardBox-bottompadded { margin-bottom:.7em !important; }
+.card .cardPadder, .card .cardContent, .card .cardImage, .card .cardImageContainer,
+.card .blurhash-canvas, .card .cardOverlayContainer, .listItem .listItemImage {
+  border-radius:var(--round); box-shadow:none;
+}
+.card .cardPadder, .card .defaultCardBackground { background-color:var(--surface); }
+.layout-tv .show-focus.card .cardScalable { border-radius:calc(var(--round) + 13px); }
+.card .cardText { color:var(--paper); font-weight:600; }
+.card .cardText-secondary { color:var(--soft); font-weight:400; }
+.layout-tv .card .cardText { font-size:var(--caption); }
+.layout-tv .card .cardText-secondary { font-size:var(--meta); }
+.layout-tv .itemsContainer .cardText { text-align:left !important; padding-left:13px; }
+.card .cardIndicators, .listItemIndicators { margin:.18em; }
+body .countIndicator, body .playedIndicator {
+  background:var(--sun); color:var(--ink); font-weight:800;
+  box-shadow:0 0 0 2px var(--ink); border-radius:var(--pill);
+}
+.layout-tv .countIndicator, .layout-tv .playedIndicator { font-size:var(--meta); }
+body .itemProgressBar { background:rgba(21,14,32,.9); height:.36em; border-radius:var(--pill); overflow:hidden; }
+body .itemProgressBarForeground { background:linear-gradient(90deg,#ff886a,var(--sun)); }
+.card .innerCardFooterClear { margin:0 .5em .36em; }
+
+/* Collection shortcuts are illustrated tickets. The label comes from the
+   library, so it follows renames. Leave artwork intact in touch layouts. */
+.layout-tv .homePage [data-type="CollectionFolder"].overflowBackdropCard { width:31vw; }
+.layout-tv .homePage [data-type="CollectionFolder"] .cardPadder-overflowBackdrop { padding-bottom:9.6vw; }
+.layout-tv .homePage [data-type="CollectionFolder"] .cardBox { position:relative; }
+.layout-tv .homePage [data-type="CollectionFolder"] .cardContent {
+  background:linear-gradient(110deg,#ffdc86,#ff986e) !important; overflow:hidden;
+}
+.layout-tv .homePage [data-collectiontype="tvshows"] .cardContent {
+  background:linear-gradient(110deg,#e5d5ff,#af9bfa) !important;
+}
+.layout-tv .homePage [data-type="CollectionFolder"] .cardContent:before {
+  position:absolute; content:""; width:57%; padding-top:57%; right:-4%; top:9%;
+  border-radius:50%; background:repeating-radial-gradient(circle,#492440 0,#492440 11px,transparent 12px,transparent 21px);
+  opacity:.75;
+}
+.layout-tv .homePage [data-collectiontype="tvshows"] .cardContent:before {
+  border-radius:18%; transform:rotate(-32deg); width:53%; padding-top:53%; right:-15%; top:-9%;
+  background:repeating-linear-gradient(90deg,#4e3573 0,#4e3573 16px,transparent 16px,transparent 29px);
+}
+.layout-tv .homePage [data-type="CollectionFolder"] .cardText {
+  position:absolute; top:50%; left:9%; transform:translateY(-50%); max-width:50%;
+  color:var(--ink) !important; font-size:52px; font-weight:800; letter-spacing:-.04em; padding:0;
+  pointer-events:none;
+}
+
+/* A pair of libraries fills the row. For more, keep a hint of the next ticket. */
+.layout-tv .homePage .card[data-type="CollectionFolder"]:first-child:nth-last-child(2),
+.layout-tv .homePage .card[data-type="CollectionFolder"]:nth-child(2):last-child {
+  width:47vw;
+}
+
+/* The lobby. Staggered elliptical ridges below the horizon. */
+#loginPage {
+  background:
+    radial-gradient(ellipse 85% 26% at 85% 110%,#110f21 99%,transparent 100%),
+    radial-gradient(ellipse 80% 33% at 0% 110%,#211831 99%,transparent 100%),
+    radial-gradient(ellipse 80% 36% at 100% 110%,#38203f 99%,transparent 100%),
+    radial-gradient(ellipse 90% 35% at 22% 106%,#542645 99%,transparent 100%),
+    radial-gradient(ellipse 58% 37% at 50% 100%,#ffaf6c 30%,#f96c69 57%,transparent 100%),
+    linear-gradient(#151222,#38203f 50%,#a84459 80%,#ffad66);
+}
+#loginPage .visualLoginForm h1 { font-size:0; margin-bottom:35px; }
+#loginPage .visualLoginForm h1:after {
+  content:"Who’s watching?"; font-size:var(--hero); color:var(--paper);
+  letter-spacing:-.05em; font-weight:750;
+}
+#loginPage .visualLoginForm { --hero:54px; }
+.layout-tv #loginPage .visualLoginForm { --hero:84px; }
+#loginPage .visualLoginForm h1:before {
+  content:""; display:block; width:80px; height:80px; background:var(--sunset);
+  margin:0 auto 16px; border-radius:50%;
+}
+#loginPage .readOnlyContent { display:flex; justify-content:center; flex-wrap:wrap; }
+#loginPage .readOnlyContent .raised {
+  width:auto; margin:.35em; padding:.74em 1.35em; background:#251c35;
+  border:1px solid #745569;
+}
+#loginPage .loginDisclaimerContainer { width:100%; }
+#loginPage .manualLoginForm { max-width:25em; }
+#loginPage .manualLoginForm .sectionTitle { margin:0 0 .55em; }
+#loginPage .manualLoginForm .raised { padding:.6em; }
+#loginPage .manualLoginForm .inputContainer { margin-bottom:1em; }
+#loginPage .manualLoginForm .inputLabel { color:var(--paper); }
+#divUsers .card .cardScalable, #divUsers .card .cardPadder,
+#divUsers .card .cardContent, #divUsers .card .cardImageContainer, #divUsers .card .cardImage {
+  border-radius:50%;
+}
+#divUsers .card .cardImage { background:linear-gradient(140deg,#f6cdfa,#e077b7); }
+#divUsers .card:nth-child(odd) .cardImage { background:linear-gradient(140deg,#aff4e7,#68c7cb); }
+#divUsers .card .cardImageIcon { color:var(--ink); opacity:.88; font-size:5em; }
+#divUsers .card .cardText { text-align:center !important; padding:0; font-size:1.16em; font-weight:700; }
+#divUsers .cardFooter { margin-top:.3em; }
+.layout-tv #divUsers .card { width:14.5vw; }
+.layout-tv #divUsers .cardBox { margin:15px 18px 32px; }
+.layout-tv #loginPage > .margin-auto-y { padding-bottom:3em; }
+.layout-tv #loginPage { padding-top:4em; padding-bottom:1.5em; }
+.layout-mobile #loginPage .visualLoginForm { --hero:34px; }
+.layout-mobile #loginPage .visualLoginForm h1:before { width:46px; height:46px; }
+.layout-mobile #loginPage .visualLoginForm h1 { margin-bottom:18px; }
+.layout-mobile #divUsers .card { width:33.3%; }
+.layout-mobile #divUsers .cardBox { margin:5px 7px 16px; }
+.layout-mobile #divUsers .card .cardImageIcon { font-size:3.5em; }
+.layout-mobile #divUsers .card .cardText { font-size:1em; }
+.layout-mobile #loginPage .readOnlyContent .raised { width:90%; }
+
+/* Default avatars get faces. Uploaded portraits never have a .cardImageIcon. */
+#divUsers .card .cardImageIcon.person {
+  width:100%; height:100%; position:absolute; left:0; top:0; transform:none;
+  opacity:1; color:var(--ink);
+  background:
+    radial-gradient(ellipse 4.2% 7% at 35% 44%,currentColor 94%,transparent 100%),
+    radial-gradient(ellipse 4.2% 7% at 65% 44%,currentColor 94%,transparent 100%);
+}
+#divUsers .card .cardImageIcon.person:before {
+  content:""; position:absolute; width:29%; height:14%; top:53%; left:35.5%;
+  border-bottom:.055em solid currentColor; border-radius:0 0 100% 100%;
+}
+#divUsers .card:nth-child(even) .cardImageIcon.person:after {
+  content:""; position:absolute; left:0; right:0; top:0; bottom:0;
+  background:
+    radial-gradient(circle at 34% 44%,transparent 13%,currentColor 13.5%,currentColor 16%,transparent 16.5%),
+    radial-gradient(circle at 66% 44%,transparent 13%,currentColor 13.5%,currentColor 16%,transparent 16.5%),
+    linear-gradient(currentColor,currentColor) center 43% / 11% 3.5% no-repeat;
+}
+#divUsers .card:nth-child(odd) .cardImageIcon.person { transform:rotate(9deg); }
+#loginPage:before {
+  content:""; position:absolute; top:0; left:0; right:0; height:70%; pointer-events:none;
+  background:
+    radial-gradient(circle at 13% 30%, #ffdfa4 2px,transparent 3px),
+    radial-gradient(circle at 21% 23%, #ffc5a0 1px,transparent 2px),
+    radial-gradient(circle at 32% 39%, #ffedca 1px,transparent 2px),
+    radial-gradient(circle at 69% 17%, #ffe8c1 1px,transparent 2px),
+    radial-gradient(circle at 78% 40%, #ffdfa4 2px,transparent 3px),
+    radial-gradient(circle at 91% 29%, #ffc5a0 1px,transparent 2px),
+    radial-gradient(circle at 5% 56%, #ffdfa4 1px,transparent 2px),
+    radial-gradient(circle at 93% 71%, #ffedca 1px,transparent 2px);
+  opacity:.65;
+}
+
+/* Feature pages */
+.itemDetailPage .itemName, .itemDetailPage .parentName {
+  color:var(--paper); letter-spacing:-.036em; font-weight:750;
+}
+.itemDetailPage .tagline { color:var(--sun); font-weight:650; }
+.detailSection .overview, .itemDetailPage .itemMiscInfo { color:var(--paper); }
+.detailSection .itemTags, .detailsGroupItem .label, .detailSection .selectLabel { color:var(--soft); }
+.detailSection .detailTrackSelect { color:var(--paper); opacity:1; }
+.itemDetailPage .mediaInfoOfficialRating { border-radius:.32em; border-color:var(--soft); }
+.layout-tv .itemDetailPage {
+  padding-top:156px !important;
+  background:radial-gradient(ellipse 70% 110% at 5% 25%,#673147 0%,#312037 41%,transparent 85%);
+}
+.layout-tv .itemDetailPage .itemName { font-size:var(--hero); line-height:1.1; margin-bottom:.14em; }
+
+.layout-tv .detailPagePrimaryContainer .detailImageContainer .cardScalable {
+  box-shadow:0 0 0 2px rgba(255,229,199,.24),0 12px 30px rgba(0,0,0,.28);
+  border-radius:var(--round);
+}
+.layout-tv .mainDetailButtons { margin:1em 0 .5em; }
+.layout-tv .mainDetailButtons .detailButton {
+  border-radius:var(--pill); background:var(--surface); color:var(--paper);
+  margin:0 var(--space) 0 0 !important; padding:0 !important; min-width:0;
+  width:88px; height:88px;
+}
+.layout-tv .mainDetailButtons .btnPlay {
+  background:var(--melon); color:var(--ink); padding:0 1.2em 0 .8em !important; font-weight:750;
+  width:auto; flex-direction:row; align-items:center;
+}
+.layout-tv .mainDetailButtons .btnPlay:after { content:attr(title); margin-left:.25em; }
+.layout-tv .detailPagePrimaryContent { padding-top:var(--space); }
+.layout-tv .detailSection .overview p { margin:.45em 0; line-height:1.42; }
+.layout-tv .detailSection .tagline { margin:.7em 0 .25em; }
+.layout-tv .detailSection .itemTags { line-height:1.55; }
+.layout-tv .detailSection .trackSelections { border-top:1px solid var(--edge); padding-top:.65em; }
+.layout-tv .listItem-largeImage, #myPreferencesMenuPage .listItem-border {
+  background:var(--sky); border-radius:var(--round); border:0;
+  margin-bottom:.4em !important; color:var(--paper);
+}
+.layout-tv .listItem-largeImage h2 { font-size:1.35em; font-weight:700; }
+#myPreferencesMenuPage .readOnlyContent { max-width:36em; }
+#myPreferencesMenuPage .listItemIcon { color:var(--melon); }
+.layout-tv #myPreferencesMenuPage .listItemBodyText { font-weight:600; }
+
+/* Cursor. Keep the ring inside the hit target on clipped scrollers. */
+body .show-focus:not(.card):focus, body .emby-button:not(.card):focus,
+body .paper-icon-button-light:focus, body .listItem:focus, body .alphaPickerButton:focus,
+body .page .pageTabContent .paper-icon-button-light:focus,
+body .mainDetailButtons .detailButton:focus, #loginPage .raised:focus,
+#myPreferencesMenuPage .listItem-border:focus {
+  background:var(--sun) !important; color:var(--ink) !important; opacity:1;
+  box-shadow:inset 0 0 0 3px var(--paper); outline:none;
+  transform:none; transition:none;
+}
+#myPreferencesMenuPage .listItem-border:focus .listItemIcon,
+#myPreferencesMenuPage .listItem-border:focus .listItem,
+.listItem:focus .secondary, .detailButton:focus .material-icons { color:var(--ink) !important; }
+body .emby-input:focus, body .emby-textarea:focus, body .emby-select:focus {
+  border-color:var(--sun) !important; color:var(--paper); background:var(--sky);
+  box-shadow:0 0 0 calc(var(--ring) / 2) var(--sun); transform:none;
+}
+.layout-tv body .show-focus.card:focus .cardScalable {
+  border-color:var(--sun) !important; background:var(--ink); box-shadow:none;
+}
+.layout-tv .show-focus.card:focus .cardText, #divUsers .card:focus .cardText { color:var(--sun); }
+.layout-desktop .card:focus .cardScalable, .layout-mobile .card:focus .cardScalable {
+  box-shadow:0 0 0 var(--ring) var(--sun); border-radius:var(--round);
+}
+.layout-desktop .card:hover .cardText { color:var(--sun); }
+
+
+.layout-tv .itemDetailPage .itemName.subtitle { font-size:41px; }
+.layout-tv .itemDetailPage .parentName { font-size:64px; }
+.layout-tv .mainDetailButtons .detailButton:not(.hide) { display:inline-flex; justify-content:center; align-items:center; }
+.layout-tv .mainDetailButtons .btnPlay .detailButton-content { width:auto; }
+.layout-tv .skinHeader.semiTransparent { box-shadow:none; background:transparent; }
+.layout-tv #divUsers .card:focus .cardScalable:after,
+.layout-tv .itemsContainer .card:focus .cardScalable:after {
+  content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+  border:4px solid var(--ink); border-radius:var(--round); pointer-events:none;
+}
+.layout-tv #divUsers .card:focus .cardScalable:after { border-radius:50%; }
+.layout-tv .itemDetailPage .listItem-largeImage .listItemImage { height:12em; width:17em; }
+.layout-tv .itemDetailPage .listItem-largeImage { padding:var(--space); }
+
+
+.layout-tv .mainDetailButtons .playstatebutton-played:not(:focus) .material-icons,
+.layout-tv .mainDetailButtons .ratingbutton-liked:not(:focus) .material-icons { color:var(--melon); }
+.layout-tv .mainDetailButtons .detailButton:focus .material-icons { opacity:1; }
+.layout-tv .itemDetailPage .detailSection .itemTags .button-link:not(:focus) { color:#ffc29d; }
+.layout-tv .cardText-secondary { line-height:1.26; }
+.layout-tv .card .cardText-first { letter-spacing:-.015em; }
+.layout-tv .show-focus.card:focus .cardText-secondary { color:var(--paper); }
+.layout-tv .card .cardText { padding-right:8px; }
+.layout-tv .page .itemsContainer .cardScalable { transition:none; }
+.layout-tv .page .card:focus .cardBox { transform:none; }
+/* Jellyfin scales entire tabs beyond the header. Paint the text box instead. */
+.layout-tv .skinHeader .emby-tab-button:focus {
+  background:transparent !important; transform:none !important; box-shadow:none;
+}
+.layout-tv .skinHeader .emby-tab-button:focus .emby-button-foreground {
+  background:var(--sun); color:var(--ink); border-radius:12px;
+  box-shadow:0 0 0 13px var(--sun);
+}
+.layout-tv .skinHeader .headerUserButton:focus {
+  box-shadow:0 0 0 5px var(--ink),0 0 0 14px var(--sun);
+}
+.layout-tv .page .listItem:focus .listItemBodyText { color:var(--ink); }
+.layout-tv .page a:focus { background-color:var(--sun); color:var(--ink) !important; }
+.layout-tv .page .button-link:focus { border-radius:.2em; }
+.layout-tv .page .emby-select:focus { box-shadow:inset 0 0 0 4px var(--sun); }
+.layout-tv .detailTrackSelect:focus { padding-left:.45em; }
+
+
+/* Touch and pointer clients use the React toolbar and grouped library actions. */
+body .MuiToolbar-root .MuiButton-textPrimary { color:var(--sun); }
+body .MuiButtonGroup-root .MuiButton-containedPrimary {
+  background:var(--sun); border-color:var(--ink); color:var(--ink);
+}
+body .MuiToolbar-root a[href="#/"] .MuiButton-startIcon img { opacity:0; }
+body .MuiToolbar-root a[href="#/"] .MuiButton-startIcon {
+  background:var(--sunset); border-radius:50%;
+}
+.layout-mobile .itemDetailPage .detailRibbon,
+.layout-desktop .itemDetailPage .detailRibbon { background:rgba(32,24,44,.96); }
+.layout-mobile .itemDetailPage .detailPagePrimaryContent,
+.layout-desktop .itemDetailPage .detailPagePrimaryContent,
+.layout-mobile .itemDetailPage .detailPageSecondaryContainer,
+.layout-desktop .itemDetailPage .detailPageSecondaryContainer { background:var(--night); }
+.layout-mobile .itemDetailPage .btnPlay, .layout-desktop .itemDetailPage .btnPlay {
+  color:var(--sun);
+}
+.layout-desktop .card:focus-within .cardText { color:var(--sun); }
+.layout-desktop .card a:focus { outline:3px solid var(--sun); }
+.layout-desktop #divUsers .card:focus .cardScalable { border-radius:50%; }
+
+
+/* Single next episode gets a wide, remote-friendly row. */
+.layout-tv .detailSection .nextUpSection { margin:2.4em 0 .4em; padding-bottom:1em; }
+.layout-tv .detailSection .nextUpItems .card:only-child { width:100%; }
+.layout-tv .detailSection .nextUpItems .card:only-child .cardBox {
+  display:flex; align-items:center; background:var(--sky); border-radius:calc(var(--round) + 13px);
+}
+.layout-tv .detailSection .nextUpItems .card:only-child .cardScalable { width:42%; flex-shrink:0; }
+.layout-tv .detailSection .nextUpItems .card:only-child .cardText {
+  white-space:normal; font-size:34px; padding:0 1em; line-height:1.25; height:auto;
+}
+#loginPage .manualLoginForm, #loginPage .visualLoginForm { position:relative; }
+.layout-mobile #loginPage:before { opacity:.24; }
+
