@@ -13,6 +13,19 @@ and uninstalling the plugin removes everything.
 | --- | --- |
 | `tweaks/afterglow.css` | The Afterglow theme: a new look for every screen, on the TV, phones and browsers. |
 | `tweaks/tv-sign-out.js` | On the LG TV, Sign Out goes to the profile picker instead of the "enter server" screen. |
+| `Jellyfin.Plugin.HomeTweaks/PasswordlessProfilesFilter.cs` | Profiles without a password sign in with one click; profiles with one still get the prompt. |
+
+## One-click sign-in for profiles without a password
+
+The login screen skips the password prompt only when the server says a profile has
+no password. Jellyfin 12 stopped saying so, which is why every profile was asking.
+This fix runs on the server (it is the one tweak that is not a file in `tweaks/`)
+and puts the real answer back, so it works on the TV, phones and browsers alike.
+
+The trade-off: anyone who can open your login screen can tell which profiles have no
+password. Those profiles could already be entered by leaving the password blank, so
+nothing that was protected is exposed. To turn the fix off, remove the
+`PasswordlessProfilesFilter` line from `PluginServiceRegistrator.cs` and release.
 
 ## The Afterglow theme
 

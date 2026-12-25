@@ -14,5 +14,6 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
     {
         serviceCollection.AddSingleton<TweakBundle>();
         serviceCollection.AddSingleton<IStartupFilter, IndexInjectionFilter>();
+        serviceCollection.AddSingleton<IStartupFilter, PasswordlessProfilesFilter>();
     }
 }
