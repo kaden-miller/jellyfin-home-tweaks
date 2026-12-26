@@ -289,7 +289,7 @@ body .itemProgressBarForeground { background:linear-gradient(90deg,#ff886a,var(-
 .layout-tv #myPreferencesMenuPage .listItemBodyText { font-weight:600; }
 
 /* Cursor. Keep the ring inside the hit target on clipped scrollers. */
-body .show-focus:not(.card):focus, body .emby-button:not(.card):focus,
+body .show-focus:not(.card):not(.mdl-slider):focus, body .emby-button:not(.card):focus,
 body .paper-icon-button-light:focus, body .listItem:focus, body .alphaPickerButton:focus,
 body .page .pageTabContent .paper-icon-button-light:focus,
 body .mainDetailButtons .detailButton:focus, #loginPage .raised:focus,
@@ -394,3 +394,17 @@ body .MuiToolbar-root a[href="#/"] .MuiButton-startIcon {
 #loginPage .manualLoginForm, #loginPage .visualLoginForm { position:relative; }
 .layout-mobile #loginPage:before { opacity:.24; }
 
+
+/* Player. The title strip fades into the picture instead of covering it. */
+body .skinHeader.osdHeader { box-shadow:none; }
+.layout-tv .skinHeader.skinHeader-withBackground.osdHeader {
+  background:linear-gradient(rgba(16,15,28,.8),rgba(16,15,28,0)); box-shadow:none;
+}
+/* Seek bars keep their shape under the cursor: the played part and the handle
+   turn yellow. One rule per engine, so an unknown selector drops only itself. */
+body .mdl-slider.show-focus:focus ~ .mdl-slider-background-flex-container .mdl-slider-background-lower {
+  background-color:var(--sun);
+}
+body .mdl-slider.show-focus:focus::-webkit-slider-thumb { background:var(--sun); }
+body .mdl-slider.show-focus:focus::-moz-range-thumb { background:var(--sun); }
+.layout-tv .mdl-slider-container:focus-within .sliderMarker.watched { background-color:var(--sun); }
